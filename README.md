@@ -2,6 +2,12 @@
 
 A comprehensive Streamlit web application for analyzing your Netflix viewing history. Upload your Netflix data export and get detailed insights into your viewing patterns, favorite shows, and watch time statistics.
 
+## 🌐 Try It Online
+
+**Live Demo**: [https://netflix-usage-analyzer.streamlit.app/](https://netflix-usage-analyzer.streamlit.app/)
+
+No installation required! You can use the Netflix Usage Analyzer directly in your browser. Simply visit the link above and upload your Netflix viewing history CSV file to get started immediately.
+
 ## Features
 
 - 📊 **Interactive Dashboard**: Beautiful charts and visualizations
@@ -29,7 +35,7 @@ The app provides:
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/maxmazzeschi/Netflix-usage-analyzer.git
    cd Netflix-usage-analyzer
    ```
 
@@ -162,7 +168,7 @@ pip install -r requirements.txt
 
 ## Contributing
 
-1. Fork the repository
+1. Fork the repository at [https://github.com/maxmazzeschi/Netflix-usage-analyzer](https://github.com/maxmazzeschi/Netflix-usage-analyzer)
 2. Create a feature branch: `git checkout -b feature-name`
 3. Make your changes and commit: `git commit -am 'Add feature'`
 4. Push to the branch: `git push origin feature-name`

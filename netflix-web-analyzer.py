@@ -61,6 +61,18 @@ else:
 
 st.title("Netflix Report Analyzer")
 
+# Add GitHub repository link and description
+st.markdown("""
+**Analyze your Netflix viewing patterns with interactive charts and detailed statistics.**
+
+📊 Upload your Netflix data export to get insights into your viewing habits, favorite shows, and watch time across different profiles.
+
+---
+🔗 **GitHub Repository**: [maxmazzeschi/Netflix-usage-analyzer](https://github.com/maxmazzeschi/Netflix-usage-analyzer)  
+⭐ Star the project if you find it useful!
+---
+""")
+
 uploaded_file = st.file_uploader("Upload your Netflix viewing history CSV", type="csv")
 
 if uploaded_file:
@@ -100,6 +112,12 @@ if uploaded_file:
             key=f"exclude_{profile}"
         )
         profile_exclusions[profile] = set(excluded_items)
+
+    # Add GitHub link in sidebar
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("### 🔗 GitHub Repository")
+    st.sidebar.markdown("[⭐ Star this project](https://github.com/maxmazzeschi/Netflix-usage-analyzer)")
+    st.sidebar.markdown("[📝 Report issues](https://github.com/maxmazzeschi/Netflix-usage-analyzer/issues)")
 
     # Recalculate stats for bar chart according to exclusions
     profile_watch_times = []
@@ -152,3 +170,43 @@ if uploaded_file:
         st.dataframe(table_df, hide_index=True)
 else:
     st.info("Please upload a Netflix viewing history CSV file to begin analysis.")
+
+# Footer with additional information
+st.markdown("---")
+st.markdown("""
+### About This Tool
+
+This Netflix Usage Analyzer is an open-source project that helps you understand your viewing patterns. 
+Your data is processed locally and never leaves your device.
+
+**🔗 Source Code**: [GitHub Repository](https://github.com/maxmazzeschi/Netflix-usage-analyzer)  
+**📧 Developer**: Max Mazzeschi  
+**🛡️ Privacy**: All analysis is done locally - your data stays on your device
+
+Found this useful? ⭐ [Star the project on GitHub](https://github.com/maxmazzeschi/Netflix-usage-analyzer) to show your support!
+""")
+
+# Add instructions on how to get Netflix data
+with st.expander("📋 How to get your Netflix viewing history"):
+    st.markdown("""
+    1. Go to [Netflix Account Settings](https://www.netflix.com/account)
+    2. Scroll down to the "Privacy" section
+    3. Click "Download your personal information"
+    4. Request your data (this may take a few days)
+    5. Once ready, download and extract the ZIP file
+    6. Upload the `ViewingActivity.csv` file using the uploader above
+    """)
+
+# Add about the developer
+with st.expander("👨‍💻 About the Developer"):
+    st.markdown("""
+    This tool was created by **Max Mazzeschi** as an open-source project to help Netflix users 
+    better understand their viewing habits.
+    
+    **Connect with me:**
+    - 🐙 [GitHub](https://github.com/maxmazzeschi)
+    - 💼 [LinkedIn](https://linkedin.com/in/maxmazzeschi)
+    
+    **Other Projects:**
+    - Check out my other projects on [GitHub](https://github.com/maxmazzeschi)
+    """)
